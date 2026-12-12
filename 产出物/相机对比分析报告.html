@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一万元预算相机对比分析报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #1a1a2e; line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff; padding: 60px 20px 50px; text-align: center;
+    border-radius: 0 0 24px 24px; margin-bottom: 40px;
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.1rem; opacity: .8; margin-bottom: 24px; }
+  .hero .meta { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: .9rem; opacity: .7; }
+  .hero .meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Section */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;
+    padding-left: 14px; border-left: 4px solid #0f3460; color: #1a1a2e;
+  }
+
+  /* Table */
+  .table-wrapper { overflow-x: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  table { width: 100%; border-collapse: collapse; background: #fff; min-width: 900px; }
+  thead { background: #0f3460; color: #fff; }
+  th { padding: 14px 12px; text-align: center; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  th:first-child { text-align: left; }
+  td { padding: 12px; text-align: center; font-size: .85rem; border-bottom: 1px solid #e8e8e8; }
+  td:first-child { text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f8f9fa; }
+  tbody tr:hover { background: #e8f0fe; transition: background .2s; }
+
+  .badge-ff { background: #e74c3c; color: #fff; padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+  .badge-aps-c { background: #2980b9; color: #fff; padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+
+  .price { color: #e74c3c; font-weight: 700; }
+  .highlight-green { color: #27ae60; font-weight: 600; }
+  .highlight-red { color: #e74c3c; font-weight: 600; }
+  .highlight-orange { color: #e67e22; font-weight: 600; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    border-top: 4px solid #0f3460; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .card-header h3 { font-size: 1.2rem; font-weight: 700; }
+  .card-brand { font-size: .8rem; color: #888; margin-top: 4px; }
+  .card-price-tag { background: #fff3e0; color: #e65100; padding: 4px 12px; border-radius: 20px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-bottom: 16px; }
+  .spec-item { font-size: .82rem; }
+  .spec-label { color: #888; }
+  .spec-value { color: #333; font-weight: 600; }
+
+  .pros-cons { display: flex; gap: 16px; margin-bottom: 16px; }
+  .pros, .cons { flex: 1; }
+  .pros h4 { color: #27ae60; font-size: .82rem; margin-bottom: 8px; }
+  .cons h4 { color: #e74c3c; font-size: .82rem; margin-bottom: 8px; }
+  .pros ul, .cons ul { list-style: none; }
+  .pros li, .cons li { font-size: .78rem; margin-bottom: 4px; padding-left: 14px; position: relative; }
+  .pros li::before { content: "+"; color: #27ae60; position: absolute; left: 0; font-weight: 700; }
+  .cons li::before { content: "-"; color: #e74c3c; position: absolute; left: 0; font-weight: 700; }
+
+  .audience-tag {
+    background: #e8f0fe; color: #0f3460; padding: 6px 12px; border-radius: 8px;
+    font-size: .82rem; font-weight: 600; margin-bottom: 12px; display: inline-block;
+  }
+
+  .review-box { background: #f8f9fa; border-radius: 8px; padding: 12px 14px; font-size: .78rem; color: #555; }
+  .review-box .stars { color: #f1c40f; font-size: .85rem; }
+
+  /* Recommendation */
+  .rec-list { display: flex; flex-direction: column; gap: 16px; }
+  .rec-item {
+    background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    border-left: 5px solid #0f3460; display: flex; align-items: flex-start; gap: 16px;
+  }
+  .rec-budget { min-width: 120px; }
+  .rec-budget .range { font-size: 1.1rem; font-weight: 700; color: #0f3460; }
+  .rec-budget .pick { font-size: .82rem; color: #27ae60; font-weight: 600; margin-top: 4px; }
+  .rec-desc { flex: 1; font-size: .85rem; color: #555; }
+  .rec-desc strong { color: #1a1a2e; }
+
+  /* Tip box */
+  .tip-box {
+    background: #fffde7; border: 1px solid #ffe082; border-radius: 10px; padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .tip-box h4 { color: #f57f17; margin-bottom: 8px; font-size: .95rem; }
+  .tip-box p { font-size: .82rem; color: #5d4037; margin-bottom: 4px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.6rem; }
+    .hero .subtitle { font-size: .95rem; }
+    .cards { grid-template-columns: 1fr; }
+    .pros-cons { flex-direction: column; gap: 8px; }
+    .rec-item { flex-direction: column; gap: 8px; }
+    .rec-budget { display: flex; gap: 12px; align-items: baseline; min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>一万元预算相机对比分析报告</h1>
+  <p class="subtitle">覆盖全画幅入门到APS-C轻旗舰，六维度深度横评，帮你找到最适合的那一台</p>
+  <div class="meta">
+    <span>预算范围: 3,000 - 10,000 元</span>
+    <span>对比机型: 6 款</span>
+    <span>更新日期: 2026年9月</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 对比总表 -->
+  <div class="section">
+    <h2 class="section-title">六维度参数对比总表</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>机型</th>
+            <th>画幅</th>
+            <th>有效像素</th>
+            <th>CIPA续航</th>
+            <th>连拍速度</th>
+            <th>参考价格</th>
+            <th>机身重量</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>佳能 EOS R8</td>
+            <td><span class="badge-ff">全画幅</span></td>
+            <td>2,420万</td>
+            <td class="highlight-red">EVF ~290张 / LCD ~230张</td>
+            <td class="highlight-green">电子 40张/秒</td>
+            <td class="price">机身 8,399-9,999</td>
+            <td>414g (机身)</td>
+          </tr>
+          <tr>
+            <td>富士 X-S20</td>
+            <td><span class="badge-aps-c">APS-C</span></td>
+            <td>2,610万</td>
+            <td class="highlight-green">~750张</td>
+            <td class="highlight-orange">机械 8 / 电子 20张/秒</td>
+            <td class="price">套机 8,899</td>
+            <td>491g</td>
+          </tr>
+          <tr>
+            <td>索尼 A6400</td>
+            <td><span class="badge-aps-c">APS-C</span></td>
+            <td>2,420万</td>
+            <td class="highlight-orange">EVF ~360 / LCD ~410张</td>
+            <td>11张/秒</td>
+            <td class="price">机身 5,999</td>
+            <td>403g</td>
+          </tr>
+          <tr>
+            <td>佳能 EOS R10</td>
+            <td><span class="badge-aps-c">APS-C</span></td>
+            <td>2,420万</td>
+            <td class="highlight-orange">EVF ~260 / LCD ~430张(节电)</td>
+            <td class="highlight-green">机械 15 / 电子 23张/秒</td>
+            <td class="price">套机 7,399 (18-45mm)</td>
+            <td>429g</td>
+          </tr>
+          <tr>
+            <td>富士 X-T30 II</td>
+            <td><span class="badge-aps-c">APS-C</span></td>
+            <td>2,610万</td>
+            <td class="highlight-orange">~380-425张</td>
+            <td class="highlight-green">机械 8 / 电子 30张/秒</td>
+            <td class="price">机身 6,399</td>
+            <td>378g</td>
+          </tr>
+          <tr>
+            <td>索尼 ZV-E10</td>
+            <td><span class="badge-aps-c">APS-C</span></td>
+            <td>2,420万</td>
+            <td>~440张</td>
+            <td>11张/秒 (Hi+)</td>
+            <td class="price">机身 3,319 / 套机 4,889</td>
+            <td>343g</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.78rem; color:#999; margin-top:8px;">注: CIPA续航为官方实验室标准，实际使用通常打5-7折; 价格为2026年9月各平台参考价，以实际购买为准。</p>
+  </div>
+
+  <!-- 用户评价总览 -->
+  <div class="section">
+    <h2 class="section-title">用户评价一览</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>机型</th>
+            <th>核心优势</th>
+            <th>主要短板</th>
+            <th>用户口碑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>佳能 EOS R8</td>
+            <td>万元内唯一全画幅、414g超轻、40fps连拍、EV-6.5暗光对焦</td>
+            <td class="highlight-red">续航极弱(220-290张)、无机身防抖、无防抖镜头时手持易糊</td>
+            <td>"年轻人第一台全画幅" — 但续航焦虑明显，全天出行需备2-3块电池</td>
+          </tr>
+          <tr>
+            <td>富士 X-S20</td>
+            <td>续航同级别最强(750张)、19种胶片模拟直出省后期、五轴防抖7档、6K视频</td>
+            <td>价格偏高逼近预算上限、机身偏重(491g)</td>
+            <td>"直出省三小时调色" — Vlog创作者和旅行摄影师好评率高</td>
+          </tr>
+          <tr>
+            <td>索尼 A6400</td>
+            <td>0.02秒对焦、425点PDAF、4K超采样画质锐利、镜头群丰富</td>
+            <td class="highlight-red">4K视频过热(约20分钟)、无机身防抖、无耳机接口、发布已7年</td>
+            <td>"让人又爱又恨" — 对焦封神但4K过热是致命短板，二手性价比高</td>
+          </tr>
+          <tr>
+            <td>佳能 EOS R10</td>
+            <td>23fps电子连拍、对焦强、轻便(429g)、RF卡口镜头群成长中</td>
+            <td>APS-C原生镜头较少(仅RF-S系列)、续航一般、无机身防抖</td>
+            <td>"初学者的理想无反" — 运动抓拍出色，适合家庭与入门进阶</td>
+          </tr>
+          <tr>
+            <td>富士 X-T30 II</td>
+            <td>胶片模拟色彩讨喜、复古颜值高、2610万像素解析力好、30fps电子连拍</td>
+            <td class="highlight-red">无机身防抖、续航偏弱(380张)、4K录制30分钟触发过热</td>
+            <td>"摄影师的灵感伙伴" — 直出色彩党最爱，街拍人文出片率高</td>
+          </tr>
+          <tr>
+            <td>索尼 ZV-E10</td>
+            <td>343g极致轻便、Vlog设计(一键虚化/产品展示)、USB供电续航、价格亲民</td>
+            <td>无EVF取景器、塑料机身质感一般、无机身防抖、菜单层级深</td>
+            <td>"Vlog创作者入门首选" — 性价比极高，适合学生党和短视频新手</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 逐机详解 -->
+  <div class="section">
+    <h2 class="section-title">逐机详解与适合人群</h2>
+    <div class="cards">
+
+      <!-- R8 -->
+      <div class="card" style="border-top-color:#e74c3c;">
+        <div class="card-header">
+          <div>
+            <h3>佳能 EOS R8</h3>
+            <div class="card-brand">佳能 / 2023年发布 / 全画幅</div>
+          </div>
+          <div class="card-price-tag">机身 8,399-9,999</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">全画幅 36x24mm</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,420万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value">EVF ~290 / LCD ~230张</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">电子 40张/秒</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>万元内唯一全画幅，暗光画质碾压APS-C</li>
+              <li>仅414g，全画幅中最轻</li>
+              <li>40fps电子连拍抓拍无敌</li>
+              <li>EV-6.5暗光对焦，夜间也能锁定</li>
+              <li>4K60P无裁切 + Canon Log 3</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>续航仅220-290张，半天需换电</li>
+              <li>无机身防抖，需配IS镜头</li>
+              <li>LP-E17电池容量小，副厂电池必须备</li>
+              <li>单卡槽设计</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: 追求全画幅画质、预算卡在万元的摄影爱好者与旅行者</div>
+        <div class="review-box">
+          <span class="stars">★★★★☆</span>
+          <span style="margin-left:8px;">4.5/5 — 画质满分但续航是硬伤，带2-3块副厂电池(约100元/块)可缓解，USB-C充电宝也能应急。</span>
+        </div>
+      </div>
+
+      <!-- X-S20 -->
+      <div class="card" style="border-top-color:#27ae60;">
+        <div class="card-header">
+          <div>
+            <h3>富士 X-S20</h3>
+            <div class="card-brand">富士 / 2023年发布 / APS-C轻旗舰</div>
+          </div>
+          <div class="card-price-tag">套机 8,899</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">APS-C X-Trans CMOS 4</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,610万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value" style="color:#27ae60;">~750张 (同级最强)</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">机械 8 / 电子 20张/秒</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>CIPA 750张，APS-C续航天花板</li>
+              <li>五轴机身防抖约7档补偿</li>
+              <li>19种胶片模拟直出免后期</li>
+              <li>6.2K/30P视频 + F-Log2</li>
+              <li>NP-W235大电池，同系列通用</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>套机逼近9000元，接近预算上限</li>
+              <li>机身491g略偏重</li>
+              <li>4K60P高码率下发热降频</li>
+              <li>X卡口副厂镜头选择不如E卡口</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: Vlog创作者、旅行摄影师、追求直出色彩"懒人出片"的用户</div>
+        <div class="review-box">
+          <span class="stars">★★★★★</span>
+          <span style="margin-left:8px;">4.8/5 — "直出省三小时调色"，续航和防抖组合是万元内APS-C体验最完整的方案。</span>
+        </div>
+      </div>
+
+      <!-- A6400 -->
+      <div class="card" style="border-top-color:#2980b9;">
+        <div class="card-header">
+          <div>
+            <h3>索尼 A6400</h3>
+            <div class="card-brand">索尼 / 2019年发布 / APS-C经典</div>
+          </div>
+          <div class="card-price-tag">机身 5,999</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">APS-C Exmor CMOS</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,420万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value">EVF ~360 / LCD ~410张</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">11张/秒</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>0.02秒对焦速度，425+425对焦点</li>
+              <li>实时追踪+眼部对焦，运动抓拍稳</li>
+              <li>4K超采样画质锐利</li>
+              <li>E卡口镜头群最丰富(副厂多)</li>
+              <li>轻便403g，性价比高</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>4K视频约20分钟过热强制停录</li>
+              <li>无机身防抖</li>
+              <li>无3.5mm耳机接口</li>
+              <li>发布7年，技术代际偏旧</li>
+              <li>官方全新已停产，多为库存/二手</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: 街拍人文、运动抓拍、预算有限但追求对焦速度的用户</div>
+        <div class="review-box">
+          <span class="stars">★★★★☆</span>
+          <span style="margin-left:8px;">4.3/5 — "对焦封神但4K过热致命"，拍照党友好，重度视频用户建议加散热或选ZV-E10。</span>
+        </div>
+      </div>
+
+      <!-- R10 -->
+      <div class="card" style="border-top-color:#e67e22;">
+        <div class="card-header">
+          <div>
+            <h3>佳能 EOS R10</h3>
+            <div class="card-brand">佳能 / 2022年发布 / APS-C高速</div>
+          </div>
+          <div class="card-price-tag">套机 7,399 (18-45mm)</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">APS-C CMOS</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,420万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value">EVF ~260 / LCD ~430张(节电)</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">机械 15 / 电子 23张/秒</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>23fps电子连拍，万元级抓拍王者</li>
+              <li>源自R3的iTR AF X智能追踪</li>
+              <li>429g轻便，旅行无负担</li>
+              <li>RF卡口，未来镜头生态好</li>
+              <li>4K60P超采样视频</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>RF-S APS-C原生镜头少且偏贵</li>
+              <li>无机身防抖</li>
+              <li>续航中等，全天需备1-2块电</li>
+              <li>无耳机监听接口</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: 入门进阶爱好者、运动/儿童/宠物抓拍、佳能生态用户</div>
+        <div class="review-box">
+          <span class="stars">★★★★☆</span>
+          <span style="margin-left:8px;">4.5/5 — "初学者的理想无反"，连拍和对焦在万元内APS-C中名列前茅，镜头生态是唯一隐忧。</span>
+        </div>
+      </div>
+
+      <!-- X-T30 II -->
+      <div class="card" style="border-top-color:#9b59b6;">
+        <div class="card-header">
+          <div>
+            <h3>富士 X-T30 II</h3>
+            <div class="card-brand">富士 / 2021年发布 / APS-C复古</div>
+          </div>
+          <div class="card-price-tag">机身 6,399</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">APS-C X-Trans CMOS 4</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,610万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value">~380-425张</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">机械 8 / 电子 30张/秒</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>18种胶片模拟，直出色彩一流</li>
+              <li>复古拨盘操控，摄影仪式感强</li>
+              <li>378g轻巧便携</li>
+              <li>4K/30P DCI无裁切</li>
+              <li>2610万像素解析力优秀</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>无机身防抖(最大痛点)</li>
+              <li>续航偏弱(380-425张)</li>
+              <li>4K录制30分钟触发过热</li>
+              <li>固定屏非翻转(仅上下翻)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: 复古爱好者、街拍人文、追求胶片质感直出的摄影"氛围感"用户</div>
+        <div class="review-box">
+          <span class="stars">★★★★☆</span>
+          <span style="margin-left:8px;">4.4/5 — "摄影师的灵感伙伴"，直出色彩讨喜颜值高，但无防抖+续航一般限制了全能性。</span>
+        </div>
+      </div>
+
+      <!-- ZV-E10 -->
+      <div class="card" style="border-top-color:#16a085;">
+        <div class="card-header">
+          <div>
+            <h3>索尼 ZV-E10</h3>
+            <div class="card-brand">索尼 / 2021年发布 / APS-C Vlog</div>
+          </div>
+          <div class="card-price-tag">机身 3,319 / 套机 4,889</div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">画幅:</span> <span class="spec-value">APS-C Exmor CMOS</span></div>
+          <div class="spec-item"><span class="spec-label">像素:</span> <span class="spec-value">2,420万</span></div>
+          <div class="spec-item"><span class="spec-label">续航:</span> <span class="spec-value">~440张 / 视频125分钟</span></div>
+          <div class="spec-item"><span class="spec-label">连拍:</span> <span class="spec-value">11张/秒 (Hi+)</span></div>
+        </div>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>优势</h4>
+            <ul>
+              <li>343g极致轻便，入门最轻</li>
+              <li>一键背景虚化 + 产品展示模式</li>
+              <li>侧翻屏自拍友好，三胶囊麦克风</li>
+              <li>USB-C供电边拍边充</li>
+              <li>E卡口镜头群丰富，价格亲民</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>短板</h4>
+            <ul>
+              <li>无EVF取景器(仅LCD)</li>
+              <li>塑料机身，质感一般</li>
+              <li>无机身防抖</li>
+              <li>菜单层级深(5.3步均操作步数)</li>
+              <li>4K有裁切(1.23x)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="audience-tag">适合: Vlog新手、短视频入门、学生党、预算有限的创作者</div>
+        <div class="review-box">
+          <span class="stars">★★★★☆</span>
+          <span style="margin-left:8px;">4.5/5 — "Vlog创作者入门首选"，3000多元即可拥有APS-C+E卡口生态，性价比门槛最低。</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 购买建议 -->
+  <div class="section">
+    <h2 class="section-title">购买建议: 按预算与需求选机</h2>
+    <div class="rec-list">
+
+      <div class="rec-item" style="border-left-color:#16a085;">
+        <div class="rec-budget">
+          <div class="range">3,000-5,000</div>
+          <div class="pick">推荐: 索尼 ZV-E10</div>
+        </div>
+        <div class="rec-desc">
+          <strong>短视频/Vlog入门首选。</strong>三千多元拥有APS-C画幅+E卡口镜头群+侧翻屏+三麦克风，是万元内入门门槛最低的微单。适合学生党、短视频新手、家庭记录。搭配16-50mm套头约4889元，留足预算买镜头和配件。注意无EVF和防抖，如需暗光拍摄可配适马30mm F1.4定焦。
+        </div>
+      </div>
+
+      <div class="rec-item" style="border-left-color:#9b59b6;">
+        <div class="rec-budget">
+          <div class="range">5,000-7,000</div>
+          <div class="pick">推荐: 富士 X-T30 II</div>
+        </div>
+        <div class="rec-desc">
+          <strong>直出色彩党与复古爱好者的心头好。</strong>胶片模拟直出省后期，2610万像素解析力好，378g轻便便携。适合街拍人文、日常随拍、追求"氛围感"的用户。机身约6399元，搭配XC15-45套机约7000元。注意无机身防抖，建议配带OIS的镜头或稳定器。索尼A6400是同价位备选——对焦更快但4K过热且直出色彩不如富士讨喜。
+        </div>
+      </div>
+
+      <div class="rec-item" style="border-left-color:#e67e22;">
+        <div class="rec-budget">
+          <div class="range">7,000-8,000</div>
+          <div class="pick">推荐: 佳能 EOS R10</div>
+        </div>
+        <div class="rec-desc">
+          <strong>运动抓拍与入门进阶最佳。</strong>23fps电子连拍+智能追踪对焦，万元内APS-C抓拍性能名列前茅。适合拍娃、宠物、体育、鸟类等运动场景。套机(18-45mm)约7399元。注意RF-S镜头较少且偏贵，可通过EF转接环使用EF/EF-S老镜头降低成本。无机身防抖，建议配IS镜头。如对色彩直出有要求可考虑富士X-S20(稍贵但续航750张+防抖)。
+        </div>
+      </div>
+
+      <div class="rec-item" style="border-left-color:#e74c3c;">
+        <div class="rec-budget">
+          <div class="range">8,000-10,000</div>
+          <div class="pick">推荐: 佳能 EOS R8 / 富士 X-S20</div>
+        </div>
+        <div class="rec-desc">
+          <strong>两条路线看你最在意什么。</strong>
+          <br><br>
+          <strong>追求画质上限 → 佳能 R8:</strong> 万元内唯一全画幅，暗光纯净度和背景虚化碾压APS-C，414g超轻便。适合人像、风光、暗光场景。但续航仅220-290张，必须备2-3块副厂电池(约100元/块)和充电宝，无机身防抖需配IS镜头。
+          <br><br>
+          <strong>追求全能均衡 → 富士 X-S20:</strong> 续航750张(同级最强)、五轴防抖7档、胶片模拟直出、6K视频，APS-C中最完整的"全能选手"。套机约8899元，适合Vlog+拍照双修创作者、长途旅行、不想带太多电池的用户。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 避坑提示 -->
+  <div class="section">
+    <h2 class="section-title">选购避坑提示</h2>
+    <div class="tip-box">
+      <h4>1. 别只看CIPA续航数字</h4>
+      <p>CIPA测试条件极其理想化(每30秒拍1张)，实际旅行/活动拍摄混合使用通常打5-7折。R8标称290张，实际半天就需换电; X-S20标称750张，实际也能撑一整天。</p>
+    </div>
+    <div class="tip-box">
+      <h4>2. 防抖是隐形加分项</h4>
+      <p>X-S20有五轴7档防抖，手持1/10秒也能出片; R8/X-T30 II/A6400/ZV-E10均无机身防抖，暗光必须配防抖镜头或三脚架，否则容易糊片。</p>
+    </div>
+    <div class="tip-box">
+      <h4>3. 镜头生态比机身更重要</h4>
+      <p>索尼E卡口副厂镜头最丰富(适马/腾龙/唯卓仕等)，2000元即可获得F1.4大光圈定焦; 富士X卡口副厂选择较少; 佳能RF-S几乎只有原厂且偏贵，但可转接EF镜头。</p>
+    </div>
+    <div class="tip-box">
+      <h4>4. 过热是APS-C微单通病</h4>
+      <p>A6400的4K约20分钟过热、X-T30 II约30分钟触发保护，重度视频用户建议外接散热风扇或选ZV-E10(专为视频优化散热)和X-S20(续航长+4K60P)。</p>
+    </div>
+    <div class="tip-box">
+      <h4>5. 全画幅 vs APS-C: 差距在哪?</h4>
+      <p>全画幅(R8)在暗光纯净度、背景虚化、动态范围上明显优于APS-C; 但APS-C机身更轻、镜头更小更便宜、连拍速度往往更高。预算万元出头选全画幅意味着镜头预算被压缩，APS-C反而能配齐"机身+定焦+变焦"组合。</p>
+    </div>
+  </div>
+
+  <!-- 总结 -->
+  <div class="section">
+    <h2 class="section-title">总结: 一句话选机</h2>
+    <div class="cards">
+      <div class="card" style="border-top-color:#e74c3c;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">画质优先 → 佳能 R8</h3>
+        <p style="font-size:.85rem; color:#555;">万元内唯一全画幅，暗光虚化无敌，但请备好电池和IS镜头。</p>
+      </div>
+      <div class="card" style="border-top-color:#27ae60;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">全能均衡 → 富士 X-S20</h3>
+        <p style="font-size:.85rem; color:#555;">续航750张+防抖+胶片模拟+6K视频，万元APS-C体验最完整。</p>
+      </div>
+      <div class="card" style="border-top-color:#2980b9;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">对焦速度 → 索尼 A6400</h3>
+        <p style="font-size:.85rem; color:#555;">0.02秒对焦+425点PDAF，运动抓拍稳，但4K过热需注意。</p>
+      </div>
+      <div class="card" style="border-top-color:#e67e22;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">高速连拍 → 佳能 R10</h3>
+        <p style="font-size:.85rem; color:#555;">23fps电子连拍+智能追踪，拍娃拍宠物运动场景的入门利器。</p>
+      </div>
+      <div class="card" style="border-top-color:#9b59b6;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">直出色彩 → 富士 X-T30 II</h3>
+        <p style="font-size:.85rem; color:#555;">胶片模拟直出省后期，复古颜值高，街拍人文氛围感拉满。</p>
+      </div>
+      <div class="card" style="border-top-color:#16a085;">
+        <h3 style="font-size:1.05rem; margin-bottom:8px;">性价比入门 → 索尼 ZV-E10</h3>
+        <p style="font-size:.85rem; color:#555;">三千多元APS-C+E卡口生态，Vlog新手和学生党首选。</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 30px 0 10px; color: #999; font-size:.8rem;">
+    <p>本报告基于2026年9月各品牌官方规格、电商平台参考售价及全网用户评测综合整理。</p>
+    <p>价格与促销活动实时变动，最终以实际购买时各平台标价为准。CIPA续航为实验室标准，实际体验因使用习惯而异。</p>
+  </div>
+
+</div>
+
+</body>
+</html>

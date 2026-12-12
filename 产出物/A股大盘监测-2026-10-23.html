@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股大盘监测｜2026年10月23日</title>
+<style>
+:root {
+  --up: #E63946;
+  --up-bg: #FDF2F4;
+  --down: #00A650;
+  --down-bg: #F0FAF4;
+  --neutral: #6B7280;
+  --bg: #F8F9FA;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+  --text: #1F2937;
+  --text-light: #6B7280;
+  --accent: #1E40AF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.header {
+  text-align: center;
+  padding: 32px 24px 28px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+}
+.header h1 { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+.header .date { font-size: 14px; color: #93C5FD; margin-top: 6px; }
+.header .disclaimer { font-size: 11px; color: #6B7280; margin-top: 8px; }
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0 0 0 0;
+  padding: 24px;
+  margin-bottom: 2px;
+}
+.section:last-child { border-radius: 0 0 16px 16px; }
+.section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  margin-bottom: 14px;
+}
+.conclusion-box {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  border: 1px solid #FCD34D;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+}
+.conclusion-box .label { font-size: 12px; color: #92400E; font-weight: 600; }
+.conclusion-box .value { font-size: 22px; font-weight: 800; color: #B45309; margin-top: 4px; }
+.conclusion-box .desc { font-size: 13px; color: #78716C; margin-top: 6px; }
+
+/* 指数卡片 */
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.index-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+}
+.index-card.up { border-left: 4px solid var(--up); background: var(--up-bg); }
+.index-card .name { font-size: 14px; font-weight: 600; color: var(--text); }
+.index-card .price { font-size: 24px; font-weight: 800; margin-top: 4px; }
+.index-card.up .price { color: var(--up); }
+.index-card .change { font-size: 14px; font-weight: 700; margin-top: 2px; }
+.index-card.up .change { color: var(--up); }
+.index-card .meta { font-size: 11px; color: var(--text-light); margin-top: 6px; }
+
+/* 柱状图 */
+.bar-chart { margin: 16px 0; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.bar-label { width: 90px; text-align: right; padding-right: 10px; font-weight: 600; color: var(--text); }
+.bar-track { flex: 1; height: 28px; position: relative; background: #F3F4F6; border-radius: 4px; }
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 40px;
+}
+.bar-fill.up { background: var(--up); }
+.bar-fill.down { background: var(--down); }
+.bar-value { width: 80px; text-align: left; padding-left: 8px; font-weight: 700; }
+.bar-value.up { color: var(--up); }
+.bar-value.down { color: var(--down); }
+
+/* 成交额指标卡 */
+.metric-row {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.metric-box {
+  flex: 1;
+  min-width: 140px;
+  background: #F9FAFB;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.metric-box .m-label { font-size: 11px; color: var(--text-light); }
+.metric-box .m-value { font-size: 18px; font-weight: 800; margin-top: 4px; }
+.metric-box .m-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.metric-box.up .m-value { color: var(--up); }
+.metric-box.down .m-value { color: var(--down); }
+.metric-box.neutral .m-value { color: var(--accent); }
+
+/* 板块热力图 */
+.sector-heat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.sector-item {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sector-item.lead-up { background: linear-gradient(90deg, #FEE2E2, #FECACA); border: 1px solid #F87171; }
+.sector-item.lead-down { background: linear-gradient(90deg, #D1FAE5, #A7F3D0); border: 1px solid #34D399; }
+.sector-item .s-name { font-weight: 600; color: var(--text); }
+.sector-item .s-val { font-weight: 800; }
+.sector-item.lead-up .s-val { color: var(--up); }
+.sector-item.lead-down .s-val { color: var(--down); }
+
+/* 资金流向条 */
+.flow-chart { margin: 12px 0; }
+.flow-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.flow-label { width: 100px; text-align: right; padding-right: 10px; font-weight: 600; }
+.flow-bar-container { flex: 1; height: 22px; position: relative; }
+.flow-bar {
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.flow-bar.in { background: var(--up); }
+.flow-bar.out { background: var(--down); }
+.flow-amount { width: 70px; text-align: left; padding-left: 6px; font-weight: 700; }
+.flow-amount.in { color: var(--up); }
+.flow-amount.out { color: var(--down); }
+
+/* 文字内容 */
+.text-block { font-size: 14px; color: var(--text); line-height: 1.8; }
+.text-block p { margin-bottom: 8px; }
+.text-block ul { padding-left: 18px; margin-bottom: 8px; }
+.text-block li { margin-bottom: 4px; }
+.text-block strong { color: var(--text); }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+.tag.red { background: #FEE2E2; color: var(--up); }
+.tag.green { background: #D1FAE5; color: var(--down); }
+.tag.blue { background: #DBEAFE; color: var(--accent); }
+
+.note-box {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #78716C;
+  margin-top: 12px;
+}
+.data-source {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>A股大盘监测简报</h1>
+  <div class="date">2026年10月23日（周五）· 收盘后监测</div>
+  <div class="disclaimer">本简报仅用于信息整理与市场观察，不构成投资建议</div>
+</div>
+
+<!-- 1. 今日大盘结论 -->
+<div class="section">
+  <h2>一、今日大盘结论</h2>
+  <div class="conclusion-box">
+    <div class="label">市场状态</div>
+    <div class="value">情绪修复 · V型反转</div>
+    <div class="desc">早盘受隔夜美股科技股重挫拖累大幅低开（创业板指一度跌逾2%），午后在科技股全线爆发带动下强势反转，创业板指涨超4%，超4500只个股收涨，成交放量逾4200亿</div>
+  </div>
+</div>
+
+<!-- 2. 指数表现 -->
+<div class="section">
+  <h2>二、指数表现</h2>
+  <div class="index-grid">
+    <div class="index-card up">
+      <div class="name">上证指数</div>
+      <div class="price">3690.48</div>
+      <div class="change">+32.45 (+0.89%)</div>
+      <div class="meta">开3623.57 / 高3691.40 / 低3574.27<br>成交额 8987亿 · 振幅3.20%</div>
+    </div>
+    <div class="index-card up">
+      <div class="name">深证成指</div>
+      <div class="price">11673.83</div>
+      <div class="change">+316.51 (+2.79%)</div>
+      <div class="meta">开11187.55 / 高11707.15 / 低11043.31<br>成交额 10576亿</div>
+    </div>
+    <div class="index-card up">
+      <div class="name">创业板指</div>
+      <div class="price">2684.10</div>
+      <div class="change">+107.20 (+4.16%)</div>
+      <div class="meta">开2534.16 / 高2695.08 / 低2494.22<br>成交额 5369亿</div>
+    </div>
+    <div class="index-card up">
+      <div class="name">科创50</div>
+      <div class="price">1345.51</div>
+      <div class="change">+39.64 (+3.04%)</div>
+      <div class="meta">开1287.87 / 高1353.32 / 低1257.29<br>成交额 969亿 · 振幅7.35%</div>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="metric-box up">
+      <div class="m-label">两市成交额</div>
+      <div class="m-value">1.96万亿</div>
+      <div class="m-sub">较昨日放量 +4276亿</div>
+    </div>
+    <div class="metric-box up">
+      <div class="m-label">上涨家数</div>
+      <div class="m-value">4526</div>
+      <div class="m-sub">占比 81.2%</div>
+    </div>
+    <div class="metric-box down">
+      <div class="m-label">下跌家数</div>
+      <div class="m-value">909</div>
+      <div class="m-sub">平盘 137家</div>
+    </div>
+    <div class="metric-box up">
+      <div class="m-label">涨停 / 跌停</div>
+      <div class="m-value">84 / 9</div>
+      <div class="m-sub">涨停主板66家 · 创业板11家</div>
+    </div>
+  </div>
+
+  <!-- 指数涨跌幅柱状图 -->
+  <div class="bar-chart">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text);">主要指数涨跌幅</div>
+    <div class="bar-row">
+      <div class="bar-label">创业板指</div>
+      <div class="bar-track"><div class="bar-fill up" style="width:100%;">4.16%</div></div>
+      <div class="bar-value up">+4.16%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">科创50</div>
+      <div class="bar-track"><div class="bar-fill up" style="width:73%;">3.04%</div></div>
+      <div class="bar-value up">+3.04%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">深证成指</div>
+      <div class="bar-track"><div class="bar-fill up" style="width:67%;">2.79%</div></div>
+      <div class="bar-value up">+2.79%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">上证指数</div>
+      <div class="bar-track"><div class="bar-fill up" style="width:21%;">0.89%</div></div>
+      <div class="bar-value up">+0.89%</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 板块轮动 -->
+<div class="section">
+  <h2>三、板块轮动</h2>
+  <div class="text-block" style="margin-bottom:12px;">
+    <p>今日资金<strong>明确进攻科技成长赛道</strong>（半导体、软件、AI应用、机器人、消费电子），<strong>防守端银行逆势走弱</strong>，呈现典型的高位红利→超跌科技<strong>高低切换</strong>。</p>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--up);margin-bottom:8px;">▲ 领涨行业板块</div>
+  <div class="sector-heat">
+    <div class="sector-item lead-up"><span class="s-name">电机</span><span class="s-val">领涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">半导体</span><span class="s-val">+3.70%</span></div>
+    <div class="sector-item lead-up"><span class="s-name">软件开发 / IT服务</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">消费电子</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">电池</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">自动化设备</span><span class="s-val">大涨</span></div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--down);margin:16px 0 8px;">▼ 走弱行业板块</div>
+  <div class="sector-heat">
+    <div class="sector-item lead-down"><span class="s-name">银行</span><span class="s-val">-0.54%</span></div>
+    <div class="sector-item lead-down"><span class="s-name">电力</span><span class="s-val">-0.35%</span></div>
+    <div class="sector-item lead-down"><span class="s-name">玻璃玻纤</span><span class="s-val">-0.53%</span></div>
+    <div class="sector-item lead-down"><span class="s-name">元件</span><span class="s-val">资金大幅流出</span></div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--up);margin:16px 0 8px;">▲ 领涨概念板块</div>
+  <div class="sector-heat">
+    <div class="sector-item lead-up"><span class="s-name">人形机器人</span><span class="s-val">涨停潮</span></div>
+    <div class="sector-item lead-up"><span class="s-name">减速器</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">智谱AI</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">外骨骼机器人</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">ChatGPT概念</span><span class="s-val">大涨</span></div>
+    <div class="sector-item lead-up"><span class="s-name">机器视觉 / 云游戏</span><span class="s-val">大涨</span></div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--down);margin:16px 0 8px;">▼ 走弱概念板块</div>
+  <div class="sector-heat">
+    <div class="sector-item lead-down"><span class="s-name">兵装重组</span><span class="s-val">走弱</span></div>
+    <div class="sector-item lead-down"><span class="s-name">可燃冰</span><span class="s-val">走弱</span></div>
+  </div>
+</div>
+
+<!-- 4. 资金流向 -->
+<div class="section">
+  <h2>四、资金流向</h2>
+
+  <div class="metric-row">
+    <div class="metric-box neutral">
+      <div class="m-label">大盘主力资金</div>
+      <div class="m-value">+2.80亿</div>
+      <div class="m-sub">东方财富口径 · 净流入</div>
+    </div>
+    <div class="metric-box up">
+      <div class="m-label">机构资金</div>
+      <div class="m-value">+71.92亿</div>
+      <div class="m-sub">净流入</div>
+    </div>
+    <div class="metric-box down">
+      <div class="m-label">散户资金</div>
+      <div class="m-value">-41.44亿</div>
+      <div class="m-sub">净流出</div>
+    </div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--up);margin:14px 0 8px;">▲ 行业资金净流入 TOP5</div>
+  <div class="flow-chart">
+    <div class="flow-row">
+      <div class="flow-label">半导体</div>
+      <div class="flow-bar-container"><div class="flow-bar in" style="width:100%;">68.69亿</div></div>
+      <div class="flow-amount in">+68.69亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">计算机</div>
+      <div class="flow-bar-container"><div class="flow-bar in" style="width:60%;">40.92亿</div></div>
+      <div class="flow-amount in">+40.92亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">软件开发</div>
+      <div class="flow-bar-container"><div class="flow-bar in" style="width:45%;"></div></div>
+      <div class="flow-amount in">大幅流入</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">消费电子</div>
+      <div class="flow-bar-container"><div class="flow-bar in" style="width:40%;"></div></div>
+      <div class="flow-amount in">大幅流入</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">电池</div>
+      <div class="flow-bar-container"><div class="flow-bar in" style="width:35%;"></div></div>
+      <div class="flow-amount in">净流入</div>
+    </div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--down);margin:14px 0 8px;">▼ 行业资金净流出 TOP5</div>
+  <div class="flow-chart">
+    <div class="flow-row">
+      <div class="flow-label">银行</div>
+      <div class="flow-bar-container"><div class="flow-bar out" style="width:100%;">29.91亿</div></div>
+      <div class="flow-amount out">-29.91亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">元件</div>
+      <div class="flow-bar-container"><div class="flow-bar out" style="width:93%;">27.75亿</div></div>
+      <div class="flow-amount out">-27.75亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">电力</div>
+      <div class="flow-bar-container"><div class="flow-bar out" style="width:50%;">14.81亿</div></div>
+      <div class="flow-amount out">-14.81亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">玻璃玻纤</div>
+      <div class="flow-bar-container"><div class="flow-bar out" style="width:32%;">9.66亿</div></div>
+      <div class="flow-amount out">-9.66亿</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-label">化学制品</div>
+      <div class="flow-bar-container"><div class="flow-bar out" style="width:24%;">7.23亿</div></div>
+      <div class="flow-amount out">-7.23亿</div>
+    </div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;margin:14px 0 8px;">个股主力资金净流入/流出</div>
+  <div class="sector-heat">
+    <div class="sector-item lead-up"><span class="s-name">中际旭创</span><span class="s-val">+16.43亿</span></div>
+    <div class="sector-item lead-up"><span class="s-name">长鑫科技</span><span class="s-val">+16.12亿</span></div>
+    <div class="sector-item lead-up"><span class="s-name">宁德时代</span><span class="s-val">+11.86亿</span></div>
+    <div class="sector-item lead-up"><span class="s-name">兆易创新</span><span class="s-val">+11.71亿</span></div>
+    <div class="sector-item lead-down"><span class="s-name">交通银行</span><span class="s-val">-5.30亿</span></div>
+    <div class="sector-item lead-down"><span class="s-name">紫金矿业</span><span class="s-val">净流出居前</span></div>
+    <div class="sector-item lead-down"><span class="s-name">工商银行</span><span class="s-val">净流出居前</span></div>
+    <div class="sector-item lead-down"><span class="s-name">长江电力</span><span class="s-val">净流出居前</span></div>
+  </div>
+
+  <div class="note-box">
+    <strong>北向资金：</strong>今日（10月23日）北向资金具体净额暂未确认（官方数据待收市后公布）。前一交易日（10/22）北向合计成交2326.22亿元，占两市总成交额15.22%。今日盘面数据显示，沪股通板块净流出超104亿，但深股通位列资金净流入前列，呈结构性分化。融资融券、深股通为今日资金净流入前列板块，两融资金与北向资金共同推动本轮科技股反弹。
+  </div>
+</div>
+
+<!-- 5. 今日主线 -->
+<div class="section">
+  <h2>五、今日主线</h2>
+  <div class="text-block">
+    <p><span class="tag blue">有明确主线</span> <strong>科技成长全面爆发，高低切换特征鲜明</strong></p>
+    <p>今日市场呈现三条清晰的进攻主线：</p>
+    <ul>
+      <li><strong>人形机器人</strong>：午后爆发掀涨停潮，二十余只个股封板，宇树科技重回600元，减速器、外骨骼、机器视觉全产业链联动，是今日最强情绪主线</li>
+      <li><strong>AI应用 + 半导体</strong>：DeepSeek拟融资千亿提振AI产业链信心，长鑫科技、寒武纪、摩尔线程、沐曦股份等算力芯片全线大涨；半导体行业资金净流入68.69亿居首</li>
+      <li><strong>消费电子 + 电池</strong>：歌尔股份、立讯精密、蓝思科技、宁德时代等核心标的获大额资金承接</li>
+    </ul>
+    <p><strong>高低切换信号明确</strong>：早盘银行、保险逆势走强（避险防御），午后资金从银行高位撤出（银行板块净流出29.91亿），涌入超跌科技成长。中国银行跌超4%，建行/工行跌超3%，与科技股形成鲜明跷跷板。</p>
+    <p><strong>持续性判断</strong>：主线由产业催化（DeepSeek千亿融资 + 黄仁勋HBM言论 + 三季报业绩验证）驱动，具备一定基本面支撑。但需警惕：①今日V型反转后短线获利盘抛压；②美股科技股若持续调整可能再度传导压制；③成交额能否维持在1.8万亿以上水平。</p>
+  </div>
+</div>
+
+<!-- 6. 明日关注 -->
+<div class="section">
+  <h2>六、明日关注</h2>
+  <div class="text-block">
+    <p><strong>关键指数位置</strong></p>
+    <ul>
+      <li>上证指数：<strong>3700点</strong>整数关口压力，若突破则看3750；下方支撑3658（昨日收盘）</li>
+      <li>创业板指：<strong>2700点</strong>关口，今日收于2684，距关口仅16点</li>
+      <li>科创50：1350-1360区域压力，今日收于1345.51</li>
+    </ul>
+    <p><strong>重点板块</strong></p>
+    <ul>
+      <li>人形机器人：今日涨停潮后持续性是核心观察点，关注连板高度和扩散效应</li>
+      <li>半导体/算力芯片：资金净流入最大方向，关注长鑫科技、中际旭创等龙头走势</li>
+      <li>银行：连续调整后是否企稳，若继续走弱可能强化高低切换趋势</li>
+    </ul>
+    <p><strong>可能影响市场的消息</strong></p>
+    <ul>
+      <li>三季报密集披露洪峰：部分科技龙头业绩可能超预期或低于预期，引发板块波动</li>
+      <li>首批18只主动ETF发售：预计带来最高360亿元增量资金</li>
+      <li>美股走势：隔夜纳指已大跌2.57%、费城半导体跌5.7%，关注是否企稳</li>
+      <li>DeepSeek融资进展：千亿融资若确认，或进一步催化AI产业链</li>
+    </ul>
+    <p><strong>风险点</strong></p>
+    <ul>
+      <li>今日V型反转后短线获利盘抛压，下周一（10/26）开盘面临分歧考验</li>
+      <li>美股科技股持续调整的外围传导风险</li>
+      <li>成交量能否维持：今日1.96万亿为近期高位，若缩量则反弹持续性存疑</li>
+      <li>银行板块若进一步走弱，可能拖累上证指数表现</li>
+    </ul>
+  </div>
+</div>
+
+<div class="data-source">
+  <strong>数据来源：</strong>东方财富Choice、第一财经、澎湃新闻、中新网、新华财经、证券时报、新浪财经、科创板日报等 ｜
+  <strong>数据时间：</strong>2026年10月23日收盘 ｜
+  <strong>北向资金：</strong>今日净额暂未确认（官方待公布）<br>
+  本简报仅用于信息整理和市场观察，不构成投资建议。
+</div>
+
+</body>
+</html>

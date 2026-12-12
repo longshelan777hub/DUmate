@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股大盘监测 | 2026年10月22日</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;line-height:1.7;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:0 0 40px}
+.hdr{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:36px 20px;text-align:center}
+.hdr h1{font-size:26px;font-weight:600;margin-bottom:6px}
+.hdr .dt{font-size:14px;opacity:.75;margin-bottom:14px}
+.hdr .badge{display:inline-block;padding:6px 22px;border-radius:20px;font-size:14px;font-weight:500}
+.badge-down{background:rgba(0,168,104,.15);border:1px solid #00A868;color:#3DCD8E}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 16px 0}
+@media(min-width:580px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.mc{background:#fff;border-radius:12px;padding:16px 14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.mc .lb{font-size:12px;color:#6c757d;margin-bottom:4px}
+.mc .vl{font-size:24px;font-weight:600}
+.mc .sb{font-size:11px;color:#6c757d;margin-top:2px}
+.up{color:#E8413C}.dn{color:#00A868}
+.sec{background:#fff;border-radius:12px;padding:22px;margin:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.sec h2{font-size:18px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #f0f0f0}
+.sec p{margin-bottom:8px}
+.sec ul{padding-left:18px;margin:6px 0}
+.sec li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{text-align:left;padding:9px 10px;background:#f8f9fa;font-weight:500;color:#495057;font-size:13px}
+td{padding:9px 10px;border-bottom:1px solid #e9ecef}
+.cc{position:relative;width:100%;margin:10px 0}
+.tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:500}
+.tag-up{background:#FFF0EF;color:#E8413C}
+.tag-dn{background:#E8F8F0;color:#00A868}
+.src{font-size:11px;color:#adb5bd;margin-top:8px}
+.foot{text-align:center;padding:24px 16px;color:#6c757d;font-size:12px;line-height:1.8}
+.foot .disc{margin-top:8px;font-style:italic;color:#adb5bd}
+.note{font-size:13px;color:#868e96;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="hdr">
+<h1>A股大盘监测</h1>
+<div class="dt">2026年10月22日（周四）· 收盘复盘</div>
+<div class="badge badge-dn">▼ 偏弱 · 情绪冰点</div>
+</div>
+<div class="wrap">
+<div class="metrics">
+<div class="mc"><div class="lb">上涨 / 下跌</div><div class="vl"><span class="up">535</span> / <span class="dn">4999</span></div><div class="sb">涨跌比约 1:9.3</div></div>
+<div class="mc"><div class="lb">涨停 / 跌停</div><div class="vl"><span class="up">33</span> / <span class="dn">55</span></div><div class="sb">跌停为涨停 1.67 倍</div></div>
+<div class="mc"><div class="lb">两市成交额</div><div class="vl">15,419<span style="font-size:13px">亿</span></div><div class="sb dn">较前日放量 998亿</div></div>
+<div class="mc"><div class="lb">主力净流出</div><div class="vl dn">632.52<span style="font-size:13px">亿</span></div><div class="sb">放量下跌，抛压加剧</div></div>
+</div>
+
+<div class="sec">
+<h2>1. 今日大盘结论</h2>
+<p>今天A股市场状态为 <strong style="color:#00A868">偏弱 · 情绪冰点</strong>。三大指数放量下杀，创业板指重挫 4.37% 收在全天最低点，沪指失守 3700 点，全市场近 5000 只个股下跌，跌停家数接近涨停的 1.7 倍，亏钱效应达到极端水平。</p>
+<p><strong>原因：</strong>①宁德时代三季报增速放缓引发新能源链恐慌余震，昨日跌超 12% 后今日续跌 3.29%；②美国 CPI 超预期，外资开盘半小时净卖出 164 亿；③算力/AI 硬件链集体退潮，通信、传媒板块大幅补跌；④放量来自抛售而非承接，市场缺乏承接盘。</p>
+<div class="src">数据时间：2026-10-22 收盘 · 来源：东方财富、新浪财经、中国经济网</div>
+</div>
+
+<div class="sec">
+<h2>2. 指数表现</h2>
+<div class="cc" style="height:260px"><canvas id="cIdx" role="img" aria-label="主要指数涨跌幅柱状图：上证指数跌1.48%，深证成指跌2.96%，创业板指跌4.37%，科创50跌2.78%"></canvas></div>
+<table>
+<thead><tr><th>指数</th><th>收盘点位</th><th>涨跌</th><th>涨跌幅</th><th>成交额</th></tr></thead>
+<tbody>
+<tr><td>上证指数</td><td>3,658.03</td><td class="dn">-55.00</td><td class="dn">-1.48%</td><td>7,060.96亿</td></tr>
+<tr><td>深证成指</td><td>11,357.32</td><td class="dn">-347.03</td><td class="dn">-2.96%</td><td>8,226.13亿</td></tr>
+<tr><td>创业板指</td><td>2,576.90</td><td class="dn">-117.81</td><td class="dn">-4.37%</td><td>4,040.51亿</td></tr>
+<tr><td>科创50</td><td>1,305.87</td><td class="dn">-37.41</td><td class="dn">-2.78%</td><td>暂未确认</td></tr>
+</tbody>
+</table>
+<p class="note">沪深两市合计成交 15,419 亿元，较前日放量约 998 亿元。创业板指失守 2,600 点关口，自年内高位回撤已超 40%。放量下跌表明抛压加剧而非资金承接。</p>
+<div class="src">数据时间：2026-10-22 收盘 · 来源：东方财富Choice、中国经济网、新浪财经</div>
+</div>
+
+<div class="sec">
+<h2>3. 板块轮动</h2>
+<div class="cc" style="height:320px"><canvas id="cSec" role="img" aria-label="行业板块涨跌幅排行：银行涨0.12%，综合跌3.11%，传媒跌3.16%，通信跌4.56%，影视院线跌6.55%，影视动漫制作跌6.58%，文字媒体跌7.15%"></canvas></div>
+<p><strong>今日领涨板块：</strong></p>
+<ul>
+<li><span class="tag tag-up">电机</span> 逆势上涨，主力净流入 10.94 亿元，大洋电机、鸣志电器涨停</li>
+<li><span class="tag tag-up">工程机械</span> 山河智能、南方路机涨停</li>
+<li><span class="tag tag-up">医疗美容 / 个护用品</span> 防御性消费获资金流入</li>
+<li><span class="tag tag-up">银行</span> +0.12% 独红，工商银行、建设银行盘中创新高</li>
+<li><span class="tag tag-up">人形机器人概念</span> 大业股份 5 连板，马斯克称将成全球最大产业</li>
+</ul>
+<p style="margin-top:10px"><strong>今日领跌板块：</strong></p>
+<ul>
+<li><span class="tag tag-dn">文字媒体 -7.15%</span> 掌阅科技跌 7.44%</li>
+<li><span class="tag tag-dn">影视动漫制作 -6.58%</span> 博纳影业跌 9.92%</li>
+<li><span class="tag tag-dn">影视院线 -6.55%</span> 龙版传媒、粤传媒等多股跌停</li>
+<li><span class="tag tag-dn">通信 -4.56%</span> 新易盛跌超 10%，中际旭创跌超 7%</li>
+<li><span class="tag tag-dn">AI视频 / 网络游戏 / CRO / 贵金属 / 煤炭 / 电子化学品</span> 集体回调</li>
+</ul>
+<p style="margin-top:10px"><strong>资金风格：</strong>防守避险特征明显。资金流入电机、家电、个护等防御性方向，流出电子、通信、电力设备等成长板块。银行逆势微涨、红利板块相对抗跌，说明资金在向低估值、高分红方向转移。权重股宁德时代再跌 3.29%，拖累创业板。</p>
+<div class="src">数据时间：2026-10-22 收盘 · 来源：东方财富Choice、金投网、中国经济网、界面快讯</div>
+</div>
+
+<div class="sec">
+<h2>4. 资金流向</h2>
+<div class="cc" style="height:260px"><canvas id="cFund" role="img" aria-label="个股主力资金净流入流出排行：华天科技净流入11.40亿，N通则净流入6.05亿，沈鼓集团净流入3.93亿，德明利净流入3.46亿，中际旭创净流出22.94亿，新易盛净流出25.96亿"></canvas></div>
+<p><strong>大盘资金：</strong>全天主力资金净流出 632.52 亿元，为近期单日最大流出之一。放量下跌伴随资金大幅撤离，显示市场恐慌情绪升温。</p>
+<p><strong>行业资金：</strong></p>
+<ul>
+<li>净流入：电机Ⅱ(+10.94亿)、个护用品、白色家电、石油石化</li>
+<li>净流出：电子、通信、电力设备、计算机、医药生物、传媒</li>
+<li>转融券标的板块净流出超 473 亿元，融资融券板块为边际卖压主要来源</li>
+</ul>
+<p><strong>个股资金：</strong></p>
+<ul>
+<li>净流入 TOP：华天科技(+11.40亿)、N通则(+6.05亿)、沈鼓集团(+3.93亿)、德明利(+3.46亿)</li>
+<li>净流出 TOP：新易盛(-25.96亿)、中际旭创(-22.94亿)、宁德时代、东山精密</li>
+</ul>
+<p><strong>北向资金：</strong>全天成交 2,220.82 亿元（沪股通 1,024.88 亿，深股通 1,195.94 亿），占两市总成交 15.54%。开盘半小时净卖出 164 亿元（深股通 -98.58 亿，沪股通 -65.40 亿），全天净额暂未确认。外资态度呈"个股分化、调结构"特征，但开盘集中卖出对市场情绪冲击明显。</p>
+<div class="src">数据时间：2026-10-22 收盘 · 来源：东方财富Choice、第一财经</div>
+</div>
+
+<div class="sec">
+<h2>5. 今日主线</h2>
+<p><strong>判断：无明确主线，市场呈普跌 + 局部逆势亮点格局。</strong></p>
+<p><strong>逆势方向：</strong>人形机器人概念是今日唯一逆势亮点，大业股份 5 连板、兆威机电 4 天 2 板、大洋电机等涨停，马斯克"人形机器人将成全球最大产业"的表态提供了催化剂。但范围较窄，未能扩散为全市场主线。</p>
+<p><strong>退潮方向：</strong>算力/AI 硬件链大幅退潮，新易盛跌超 10%、中际旭创跌超 7%，资金单日流出超 200 亿；文化传媒板块补跌，短剧、AI 语料、影视院线概念集体走弱，多股跌停。</p>
+<p><strong>结构性特征：</strong>资金在科技内部进行"硬件向机器人/设备"的轮动，但整体呈避险退出而非主动进攻。科创板小幅净流入与主板集中流出形成对照，但量级不足以扭转市场方向。</p>
+</div>
+
+<div class="sec">
+<h2>6. 明日关注</h2>
+<p><strong>关键指数位置：</strong></p>
+<ul>
+<li>上证指数：3,650 点为近期关键支撑，若失守则下看 3,600 点整数关口</li>
+<li>创业板指：2,576 点已失守 2,600 点，关注能否企稳或进一步寻底</li>
+<li>科创50：1,300 点整数位支撑</li>
+</ul>
+<p style="margin-top:8px"><strong>重点板块：</strong></p>
+<ul>
+<li>人形机器人概念：能否延续逆势表现并扩散，是市场情绪风向标</li>
+<li>算力/AI 硬件链：超跌后是否有资金回流信号</li>
+<li>新能源/宁德时代：连续大跌后是否企稳，影响创业板指走势</li>
+<li>银行/红利：避险资金持续流入的方向，关注是否补跌</li>
+</ul>
+<p style="margin-top:8px"><strong>可能影响市场的消息：</strong></p>
+<ul>
+<li>美国 CPI 超预期后续发酵，美联储加息预期变化</li>
+<li>三季报披露高峰期，个股业绩风险持续释放</li>
+<li>中东地缘局势（美以对伊朗打击计划）对避险情绪的影响</li>
+<li>证监会首批 18 只主动 ETF 注册，增量资金入场预期</li>
+</ul>
+<p style="margin-top:8px"><strong>风险点：</strong></p>
+<ul>
+<li>放量下跌若持续，可能引发融资盘被动平仓的连锁反应</li>
+<li>北向资金持续流出对权重股的压制</li>
+<li>创业板指已自高位回撤超 40%，若进一步下跌可能触发公募基金赎回潮</li>
+<li>三季报不及预期的个股可能遭遇集中抛售</li>
+</ul>
+</div>
+
+<div class="foot">
+<p>数据来源：东方财富Choice、新浪财经、中国经济网、界面快讯、第一财经、金融界数据中心</p>
+<p>数据截止时间：2026年10月22日收盘</p>
+<p class="disc">本内容由人工智能基于公开信息及相关数据生成，仅供研究与交流，不构成任何投资建议、收益承诺或交易依据。市场有风险，投资需谨慎。数据可能存在延迟、遗漏或误差，请独立判断并根据自身风险承受能力审慎决策。</p>
+</div>
+</div>
+
+<script>
+var UP='#E8413C',DN='#00A868',GR='rgba(128,128,128,0.1)',TK='rgba(128,128,128,0.6)',FS={size:11};
+var baseOpt={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+var axisGrd={color:GR},axisTk={color:TK,font:FS};
+
+new Chart(document.getElementById('cIdx'),Object.assign({},baseOpt,{
+  type:'bar',
+  data:{labels:['上证指数','深证成指','创业板指','科创50'],datasets:[{data:[-1.48,-2.96,-4.37,-2.78],backgroundColor:[DN,DN,DN,DN],borderWidth:0,borderRadius:4,barPercentage:.6}]},
+  options:Object.assign({},baseOpt.plugins?{}:{},{plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%'}}}},scales:{
+    y:{title:{display:true,text:'涨跌幅 (%)',font:FS},ticks:Object.assign({callback:function(v){return v+'%'}},axisTk),grid:axisGrd},
+    x:{ticks:axisTk,grid:{display:false}}
+  },responsive:true,maintainAspectRatio:false})
+}));
+
+var sd=[0.12,-4.56,-3.16,-3.11,-6.55,-6.58,-7.15],sl=['银行','通信','传媒','综合','影视院线','影视动漫制作','文字媒体'];
+new Chart(document.getElementById('cSec'),{type:'bar',data:{labels:sl,datasets:[{data:sd,backgroundColor:sd.map(function(v){return v>=0?UP:DN}),borderWidth:0,borderRadius:4,barPercentage:.7}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%'}}}},scales:{x:{title:{display:true,text:'涨跌幅 (%)',font:FS},ticks:Object.assign({callback:function(v){return v+'%'}},axisTk),grid:axisGrd},y:{ticks:axisTk,grid:{display:false}}}}});
+
+var fd=[11.40,6.05,3.93,3.46,-22.94,-25.96],fl=['华天科技','N通则','沈鼓集团','德明利','中际旭创','新易盛'];
+new Chart(document.getElementById('cFund'),{type:'bar',data:{labels:fl,datasets:[{data:fd,backgroundColor:fd.map(function(v){return v>=0?UP:DN}),borderWidth:0,borderRadius:4,barPercentage:.7}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return (c.raw>=0?'+':'')+c.raw+'亿元'}}}},scales:{x:{title:{display:true,text:'主力净额 (亿元)',font:FS},ticks:Object.assign({callback:function(v){return v+'亿'}},axisTk),grid:axisGrd},y:{ticks:axisTk,grid:{display:false}}}}});
+</script>
+</body>
+</html>
